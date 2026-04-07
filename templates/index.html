@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plus One App</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; margin-top: 50px; }
+        .card { border: 1px solid #ccc; padding: 20px; border-radius: 8px; box-shadow: 2px 2px 10px #eee; }
+        input { padding: 8px; margin-right: 10px; }
+        button { padding: 8px 15px; cursor: pointer; background: #007BFF; color: white; border: none; border-radius: 4px; }
+        #message { margin-top: 15px; font-weight: bold; }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Add +1 To Your Number</h2>
+    <input type="text" id="numInput" placeholder="Enter a number...">
+    <button onclick="sendData()">Calculate</button>
+    <div id="message"></div>
+</div>
+
+<script>
+    async function sendData() {
+        const val = document.getElementById('numInput').value;
+        const msgDiv = document.getElementById('message');
+        
+        const response = await fetch('/calculate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ number: val })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            msgDiv.className = 'success';
+            msgDiv.innerText = `Result: ${data.result}`;
+        } else {
+            msgDiv.className = 'error';
+            msgDiv.innerText = data.error;
+        }
+    }
+</script>
+
+</body>
+</html>
